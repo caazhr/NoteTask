@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender - NoteTask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Sidebar Hijau Pastel -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>NoteTask</h1>
+                    <span>Tugas Mahasiswa</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="categories.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    <span>Kategori</span>
+                </a>
+                <a href="tasks.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                        <line x1="9" y1="12" x2="15" y2="12"></line>
+                        <line x1="9" y1="16" x2="15" y2="16"></line>
+                    </svg>
+                    <span>Tugas</span>
+                </a>
+                <a href="calendar.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Kalender</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Pengaturan</span>
+                </a>
+                <button type="button" id="logoutBtn" class="nav-link logout-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Keluar Akun</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Area Konten Utama -->
+        <div class="main-wrapper">
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="user-menu-wrapper">
+                    <button type="button" id="userMenuBtn" class="navbar-user" aria-expanded="false">
+                        <div id="navUserAvatar" class="user-avatar">U</div>
+                        <span id="navUserName" class="user-name">Mahasiswa</span>
+                        <svg class="user-caret" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z"></path>
+                        </svg>
+                    </button>
+                    <div id="userDropdown" class="user-dropdown">
+                        <div class="user-dropdown-header">
+                            <strong id="dropdownUserName">Mahasiswa</strong>
+                            <span id="navUserHandle">@user</span>
+                        </div>
+                        <a href="settings.html" class="user-dropdown-item">Pengaturan Akun</a>
+                        <button type="button" id="dropdownLogoutBtn" class="user-dropdown-item danger">Keluar Akun</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header-block">
+                    <h2 class="page-main-title">Kalender</h2>
+                    <p class="page-main-subtitle">Pantau jadwal deadline tugas kuliah dan aktivitas Anda setiap bulan</p>
+                </div>
+
+                <div class="page-toolbar">
+                    <div style="min-width: 240px; flex: 1; max-width: 360px;">
+                        <input
+                            type="text"
+                            id="calendarSearchInput"
+                            class="form-control"
+                            placeholder="Cari judul tugas di kalender..."
+                        >
+                    </div>
+                    <button type="button" id="calAddTaskBtn" class="btn btn-accent">
+                        + Tambah Tugas
+                    </button>
+                </div>
+
+                <section class="calendar-layout">
+                    <!-- Kalender Bulanan -->
+                    <div class="card">
+                        <div class="calendar-toolbar">
+                            <h3 id="calendarMonthLabel" class="calendar-month-title">Bulan Tahun</h3>
+                            <div class="calendar-nav-btns">
+                                <button type="button" id="prevMonthBtn" class="btn btn-secondary btn-sm">&larr;</button>
+                                <button type="button" id="todayBtn" class="btn btn-accent btn-sm">Hari Ini</button>
+                                <button type="button" id="nextMonthBtn" class="btn btn-secondary btn-sm">&rarr;</button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-weekdays">
+                            <div class="calendar-weekday">Min</div>
+                            <div class="calendar-weekday">Sen</div>
+                            <div class="calendar-weekday">Sel</div>
+                            <div class="calendar-weekday">Rab</div>
+                            <div class="calendar-weekday">Kam</div>
+                            <div class="calendar-weekday">Jum</div>
+                            <div class="calendar-weekday">Sab</div>
+                        </div>
+
+                        <div id="calendarGrid" class="calendar-grid"></div>
+
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-dot" style="background: var(--color-warning);"></span> Belum Dikerjakan</span>
+                            <span class="legend-item"><span class="legend-dot" style="background: var(--color-info);"></span> Sedang Dikerjakan</span>
+                            <span class="legend-item"><span class="legend-dot" style="background: var(--color-supporting-dark);"></span> Selesai</span>
+                        </div>
+                    </div>
+
+                    <!-- Detail Tugas Pada Tanggal Terpilih -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3 id="selectedDateHeading" class="card-title-sm">Tugas Terpilih</h3>
+                                <p id="selectedDateCount" class="card-subtitle">Pilih tanggal untuk melihat deadline</p>
+                            </div>
+                        </div>
+
+                        <div id="selectedDateTasks" class="deadline-list"></div>
+
+                        <div style="margin-top: 16px;">
+                            <button type="button" id="addForDateBtn" class="btn btn-accent btn-sm" style="width: 100%;">
+                                + Tambah Tugas pada Tanggal Ini
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Tugas dari Kalender -->
+    <div id="calTaskModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Tambah Tugas Baru</h3>
+                <button type="button" id="closeCalTaskModal" class="modal-close" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="calTaskForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="calTaskTitle">Judul Tugas</label>
+                        <input
+                            type="text"
+                            id="calTaskTitle"
+                            class="form-control"
+                            placeholder="Contoh: Presentasi Sistem Informasi"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="calTaskDescription">Deskripsi Tugas</label>
+                        <textarea
+                            id="calTaskDescription"
+                            class="form-control"
+                            placeholder="Tuliskan catatan atau detail tugas..."
+                            maxlength="2000"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="calTaskCategory">Kategori</label>
+                            <select id="calTaskCategory" class="form-control">
+                                <option value="">-- Pilih Kategori (Opsional) --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="calTaskDeadline">Deadline</label>
+                            <input type="date" id="calTaskDeadline" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="calTaskStatus">Status Tugas</label>
+                        <select id="calTaskStatus" class="form-control">
+                            <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+                            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelCalTaskBtn" class="btn btn-secondary">Batal</button>
+                    <button type="submit" id="saveCalTaskBtn" class="btn btn-primary">Simpan Tugas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html>

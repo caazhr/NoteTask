@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NoteTask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-split-page">
+    <!-- Panel Kiri: Putih dengan Logo NoteTask -->
+    <section class="auth-left-panel" aria-label="Brand NoteTask">
+        <h1 class="auth-left-brand">NoteTask</h1>
+        <div class="auth-hero-mark" aria-hidden="true">
+            <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="86" cy="94" r="58" stroke="#DDFFDB" stroke-width="18"/>
+                <circle cx="86" cy="94" r="58" stroke="#A8D5A2" stroke-width="4" opacity="0.45"/>
+                <path d="M58 94L79 116L142 52" stroke="#A8D5A2" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M58 94L79 116L142 52" stroke="#DDFFDB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Panel Kanan: Hijau Pastel dengan Form Register -->
+    <main class="auth-right-panel">
+        <div class="auth-form-container">
+            <h2 class="auth-heading">Register</h2>
+            <p class="auth-subheading">Buat akun baru di NoteTask</p>
+
+            <div id="authAlert" class="alert" role="alert"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="input-icon-group">
+                    <span class="input-icon-left" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="full_name"
+                        class="auth-input"
+                        placeholder="Nama Lengkap"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="input-icon-group">
+                    <span class="input-icon-left" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="username"
+                        class="auth-input"
+                        placeholder="Username"
+                        maxlength="50"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="input-icon-group">
+                    <span class="input-icon-left" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M22 6l-10 7L2 6"></path>
+                        </svg>
+                    </span>
+                    <input
+                        type="email"
+                        id="email"
+                        class="auth-input"
+                        placeholder="Email"
+                        maxlength="100"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="input-icon-group">
+                    <span class="input-icon-left" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input
+                        type="password"
+                        id="password"
+                        class="auth-input"
+                        placeholder="Password"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button type="button" class="password-toggle-btn" data-toggle-password="password" aria-label="Tampilkan atau sembunyikan password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="input-icon-group">
+                    <span class="input-icon-left" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        class="auth-input"
+                        placeholder="Konfirmasi Password"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <button type="button" class="password-toggle-btn" data-toggle-password="confirm_password" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="auth-submit-wrap">
+                    <button type="submit" class="btn-auth-submit">Daftar</button>
+                </div>
+            </form>
+
+            <p class="auth-switch-text">
+                Sudah punya akun? <a href="login.html">Login</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
