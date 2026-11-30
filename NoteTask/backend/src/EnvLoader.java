@@ -7,8 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Memuat konfigurasi dari file .env dan environment variables sistem.
- * Kredensial database tidak pernah ditulis langsung di source code.
+ * buat memuat konfigurasi dari file .env dan variabel lingkungan sistem.
  */
 public class EnvLoader {
     private static final Map<String, String> envValues = new HashMap<>();
