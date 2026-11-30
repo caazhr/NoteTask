@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Parser dan serializer JSON ringan tanpa dependensi eksternal tambahan.
+ * buat menyediakan utilitas untuk serialisasi dan deserialisasi JSON sederhana, tanpa menggunakan pustaka eksternal.
  */
 public class JsonUtil {
 
-    // ======================== SERIALIZER ========================
+    // SERIALIZER 
 
     public static String stringify(Object value) {
         StringBuilder sb = new StringBuilder();
@@ -72,7 +72,7 @@ public class JsonUtil {
         sb.append('"');
     }
 
-    // ======================== PARSER ========================
+ // PARSER
 
     @SuppressWarnings("unchecked")
     public static Map<String, Object> parseObject(String json) {
