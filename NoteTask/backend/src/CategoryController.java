@@ -12,8 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Controller CRUD Kategori tugas.
- * Setiap operasi memverifikasi kepemilikan data berdasarkan user_id yang sedang login.
+ * buat menangani request terkait kategori: daftar kategori, tambah kategori, ubah kategori, hapus kategori.    
  */
 public class CategoryController implements HttpHandler {
 
@@ -111,7 +110,7 @@ public class CategoryController implements HttpHandler {
         }
 
         try (Connection conn = DatabaseConnection.getConnection()) {
-            // Cek duplikasi kategori pada akun pengguna yang sama
+            // buat cek kalau nama kategori sudah dipakai oleh akun pengguna yang sama
             try (PreparedStatement check = conn.prepareStatement(
                     "SELECT id FROM categories WHERE user_id = ? AND LOWER(category_name) = LOWER(?) LIMIT 1")) {
                 check.setInt(1, userId);
@@ -163,7 +162,7 @@ public class CategoryController implements HttpHandler {
         }
 
         try (Connection conn = DatabaseConnection.getConnection()) {
-            // Cek kepemilikan kategori
+            // buat cek kalau kategori yang ingin diubah memang milik user yang lagi login
             try (PreparedStatement ownerCheck = conn.prepareStatement(
                     "SELECT id FROM categories WHERE id = ? AND user_id = ? LIMIT 1")) {
                 ownerCheck.setInt(1, categoryId);
@@ -176,7 +175,7 @@ public class CategoryController implements HttpHandler {
                 }
             }
 
-            // Cek duplikasi nama pada kategori lain milik user yang sama
+            // buat cek kalau nama kategori sudah dipakai oleh akun pengguna yang sama
             try (PreparedStatement dupCheck = conn.prepareStatement(
                     "SELECT id FROM categories WHERE user_id = ? AND LOWER(category_name) = LOWER(?) AND id <> ? LIMIT 1")) {
                 dupCheck.setInt(1, userId);
