@@ -3,7 +3,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * Mengelola koneksi JDBC antara backend Java dan database MySQL (notetask).
+ * buat mengelola koneksi ke database MySQL menggunakan JDBC.
  */
 public class DatabaseConnection {
     private static boolean driverLoaded = false;
