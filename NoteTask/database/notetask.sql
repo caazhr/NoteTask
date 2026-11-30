@@ -1,7 +1,4 @@
--- =============================================
--- Database: notetask
 -- Aplikasi Manajemen Tugas Mahasiswa (NoteTask)
--- =============================================
 
 CREATE DATABASE IF NOT EXISTS notetask
     CHARACTER SET utf8mb4
@@ -9,9 +6,7 @@ CREATE DATABASE IF NOT EXISTS notetask
 
 USE notetask;
 
--- =============================================
 -- Tabel users
--- =============================================
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -21,9 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- =============================================
 -- Tabel categories
--- =============================================
 CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -36,9 +29,7 @@ CREATE TABLE IF NOT EXISTS categories (
     UNIQUE KEY uq_user_category (user_id, category_name)
 ) ENGINE=InnoDB;
 
--- =============================================
 -- Tabel tasks
--- =============================================
 CREATE TABLE IF NOT EXISTS tasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -53,10 +44,14 @@ CREATE TABLE IF NOT EXISTS tasks (
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     CONSTRAINT fk_tasks_category
-        FOREIGN KEY (category_id) REFERENCES categories(id)
+    FOREIGN KEY (category_id) REFERENCES categories(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE,
     INDEX idx_tasks_user_status (user_id, status),
     INDEX idx_tasks_user_deadline (user_id, deadline),
     INDEX idx_tasks_user_category (user_id, category_id)
 ) ENGINE=InnoDB;
+
+SELECT * FROM USERS;
+SELECT * FROM TASKS;
+SELECT * FROM CATEGORIES;
