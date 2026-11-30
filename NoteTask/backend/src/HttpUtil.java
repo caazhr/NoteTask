@@ -10,7 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Utilitas request & response HTTP JSON, CORS, dan parsing query string.
+ * buat menyediakan utilitas untuk menangani request dan response HTTP, termasuk CORS, parsing query params, dan pengiriman JSON.
  */
 public class HttpUtil {
 
