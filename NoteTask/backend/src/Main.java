@@ -12,8 +12,7 @@ import java.util.Map;
 import java.util.concurrent.Executors;
 
 /**
- * Entry point server backend Java NoteTask.
- * Menyediakan HTTP REST API berbasis JSON sekaligus melayani file statis frontend.
+ * Buat menjalankan server HTTP untuk NoteTask, menangani request API dan menyajikan file frontend statis.
  */
 public class Main {
 
@@ -26,7 +25,7 @@ public class Main {
         } catch (NumberFormatException ignored) {
         }
 
-        // Cek koneksi database MySQL saat startup
+        // buat cek koneksi ke database MySQL saat server dijalankan
         boolean dbOk = DatabaseConnection.testConnection();
         if (dbOk) {
             System.out.println("[NoteTask] Koneksi ke database MySQL berhasil.");
@@ -37,7 +36,7 @@ public class Main {
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.setExecutor(Executors.newFixedThreadPool(16));
 
-        // Health check endpoint
+        // Buat endpoint health check untuk memeriksa status server dan koneksi database
         server.createContext("/api/health", exchange -> {
             if (HttpUtil.handlePreflight(exchange)) return;
             Map<String, Object> status = new LinkedHashMap<>();
@@ -46,7 +45,7 @@ public class Main {
             HttpUtil.sendSuccess(exchange, 200, "Server aktif.", status);
         });
 
-        // REST API endpoints
+        // buat endpoint API untuk autentikasi, kategori, tugas, dan pengguna
         server.createContext("/api/auth", new AuthController());
         server.createContext("/api/categories", new CategoryController());
 
@@ -56,7 +55,7 @@ public class Main {
 
         server.createContext("/api/user", new UserController());
 
-        // Static frontend file handler
+        // buat menyajikan file frontend statis dari direktori "frontend" atau subdirektori relatif
         File frontendDir = resolveFrontendDir();
         server.createContext("/", new StaticFileHandler(frontendDir));
 
