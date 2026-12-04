@@ -6,9 +6,7 @@
     const TOKEN_KEY = "notetask_token";
     const USER_KEY = "notetask_user";
 
-   const API_BASE = "https://notetask-production.up.railway.app";
-
-    const API_BASE = getApiBase();
+   const API_BASE = "https://notetask-production.up.railway.app/api";
 
     function getToken() {
         return localStorage.getItem(TOKEN_KEY);
