@@ -20,10 +20,12 @@ public class Main {
         EnvLoader.load();
 
         int port = 8080;
-        try {
-            port = Integer.parseInt(EnvLoader.get("SERVER_PORT", "8080"));
-        } catch (NumberFormatException ignored) {
-        }
+try {
+    port = Integer.parseInt(
+        EnvLoader.get("PORT", EnvLoader.get("SERVER_PORT", "8080"))
+    );
+} catch (NumberFormatException ignored) {
+}
 
         // buat cek koneksi ke database MySQL saat server dijalankan
         boolean dbOk = DatabaseConnection.testConnection();
