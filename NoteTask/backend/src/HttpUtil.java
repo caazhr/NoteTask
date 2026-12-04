@@ -16,16 +16,20 @@ public class HttpUtil {
 
     public static void addCorsHeaders(HttpExchange exchange) {
         Headers responseHeaders = exchange.getResponseHeaders();
-        String origin = exchange.getRequestHeaders().getFirst("Origin");
-        if (origin != null && !origin.isEmpty()) {
-            responseHeaders.set("Access-Control-Allow-Origin", origin);
+    
+        String allowedOrigin = "https://notetask-frontend.vercel.app";
+        String requestOrigin = exchange.getRequestHeaders().getFirst("Origin");
+    
+        if (allowedOrigin.equals(requestOrigin)) {
+            responseHeaders.set("Access-Control-Allow-Origin", allowedOrigin);
             responseHeaders.set("Vary", "Origin");
-            responseHeaders.set("Access-Control-Allow-Credentials", "true");
-        } else {
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
         }
-        responseHeaders.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
-        responseHeaders.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    
+        responseHeaders.set("Access-Control-Allow-Methods",
+                "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+    
+        responseHeaders.set("Access-Control-Allow-Headers",
+                "Content-Type, Authorization");
     }
 
     public static boolean handlePreflight(HttpExchange exchange) throws IOException {
