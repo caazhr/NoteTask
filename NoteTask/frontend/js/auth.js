@@ -6,16 +6,7 @@
     const TOKEN_KEY = "notetask_token";
     const USER_KEY = "notetask_user";
 
-    function getApiBase() {
-        const origin = window.location.origin;
-        if (origin && origin !== "null" && (origin.endsWith(":8080") || origin.startsWith("http"))) {
-            if (window.location.port && window.location.port !== "8080") {
-                return "http://localhost:8080";
-            }
-            return "";
-        }
-        return "http://localhost:8080";
-    }
+   const API_BASE = "https://notetask-production.up.railway.app";
 
     const API_BASE = getApiBase();
 
