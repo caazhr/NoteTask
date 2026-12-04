@@ -20,12 +20,12 @@ public class Main {
         EnvLoader.load();
 
         int port = 8080;
-try {
-    port = Integer.parseInt(
-        EnvLoader.get("PORT", EnvLoader.get("SERVER_PORT", "8080"))
-    );
-} catch (NumberFormatException ignored) {
-}
+        try {
+            port = Integer.parseInt(
+                EnvLoader.get("PORT", EnvLoader.get("SERVER_PORT", "8080"))
+             );
+        } catch (NumberFormatException ignored) {
+        }
 
         // buat cek koneksi ke database MySQL saat server dijalankan
         boolean dbOk = DatabaseConnection.testConnection();
@@ -35,7 +35,7 @@ try {
             System.err.println("[NoteTask] PERINGATAN: Koneksi MySQL belum berhasil. Periksa file .env dan pastikan layanan MySQL berjalan.");
         }
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.setExecutor(Executors.newFixedThreadPool(16));
 
         // Buat endpoint health check untuk memeriksa status server dan koneksi database
