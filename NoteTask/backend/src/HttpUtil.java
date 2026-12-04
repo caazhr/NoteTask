@@ -22,6 +22,7 @@ public class HttpUtil {
     
         if (allowedOrigin.equals(requestOrigin)) {
             responseHeaders.set("Access-Control-Allow-Origin", allowedOrigin);
+            responseHeaders.set("Access-Control-Allow-Credentials", "true");
             responseHeaders.set("Vary", "Origin");
         }
     
